@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      routes:
+        - id: inventario-service
+          uri: http://localhost:8080
+          predicates:
+            - Path=/inventario/**
+          filters:
+            - StripPrefix=1
+
+        - id: notificaciones-service
+          uri: http://localhost:8081
+          predicates:
+            - Path=/notificaciones/**
+          filters:
+            - StripPrefix=1
+
+server:
+  port: 8888
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
