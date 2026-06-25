@@ -1,4 +1,4 @@
-package com.dvldigital.inventario.controller;
+package com.dvldigital.inventario.security;
 
 import com.dvldigital.inventario.model.entity.Usuario;
 import com.dvldigital.inventario.service.UsuarioService;
